@@ -1,5 +1,7 @@
-# 1. Ubuntu installation
-Check your application requirements to decide which version you want to install. Go to the following link to download the older versions if the latest version is not preferred. 
+Need to be careful about the versions of tools. Please refer to DNNDK user guide for the specific versions for each tools. Here is a example of combining Ubuntu 16.04.05, CUDA 9.0, cuDNN 7.05 and NCCL 1.3.5
+
+# 1. Ubuntu installation (16.04.05)
+Go to the following link to download the older versions if the latest version is not preferred. 
 
 https://launchpad.net/ubuntu/+cdmirrors?_ga=2.27638011.653245225.1542959555-619594991.1541750444
 
@@ -22,8 +24,10 @@ If the Nvidia card is the only video card in your system, it's easy to install d
 If you run into the following conditions, you have to install driver from the run file which downloaded from Nvidia website
 
    1. You don't want to install the driver version which was compiled for Ubuntu distribution version
-   2. The video card is not supported by the driver
-   3. You have two video cards and the one you are connecting to display is not the Nvidia card (like Intel video card). Especially, when you are using Tesla series acceleration card without display output, you may run into GUI desktop login loop issue
+   2. The video card is not supported by the compiled driver
+   3. You have two video cards and the one you are connecting to display is not the Nvidia card (like Intel video card). Especially, when you are using Tesla series acceleration card without display output, you may run into GUI desktop login loop issue. In this case, you have to try following solution. 
+
+NOTE: if you successfully installed driver through apt-get command, don't need to do following steps. Jump to verify driver installation step
 
 ### Install driver from run file
 
@@ -123,9 +127,46 @@ Install cuDNN
     sudo tar zxvf cudnn-9.0-linux-x64-v7.solitairetheme8
 
 
-# 3. NCCL install (1.x)
+# 3. NCCL install (1.3.5)
 
-git clone https://github.com/NVIDIA/nccl.git
-cd nccl
-git checkout aa8f669
+Go to following link to download the NCCL from Xilinx forum
 
+https://forums.xilinx.com/t5/Deephi-DNNDK/Questions-about-DNNDK-installation/td-p/901293
+
+    tar zxvf nccl1.tar.gz
+    cd nccl-master
+    sudo make install -j
+
+# 4. Install dependency libraries
+
+sudo apt-get install -y libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev python-numpy python-scipy python-matplotlib python-sklearn python-skimage python-h5py python-protobuf python-leveldb python-networkx python-nose python-pandas python-gflags ipython protobuf-c-compiler protobuf-compiler   libboost-regex-dev libyaml-cpp-dev g++ git make build-essential autoconf libtool libopenblas-dev libgflags-dev libgoogle-glog-dev libopencv-dev libprotobuf-dev protobuf-compiler libleveldb-dev liblmdb-dev libhdf5-dev libsnappy-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev  python-numpy python-scipy python-matplotlib python-sklearn python-skimage python-h5py python-protobuf python-leveldb python-networkx python-nose python-pandas python-gflags ipython protobuf-c-compiler protobuf-compiler python-opencv python-numpy libyaml-dev libyaml-cpp-dev
+
+# 5. Install DECENT and DNNC
+Download DNNDK from following link
+
+http://www.deephi.com/technology/dnndk
+
+    tar zxvf deephi_dnndk_v2.07_beta.tar.gz
+    cd deephi_dnndk_v2.07_beta
+    cd host_x86/
+    sudo ./install.sh ZCU102
+    cd /usr/local/bin
+    ./dnnc
+    ./decent
+
+If you could see following update, that means you have been successfully installed!!!
+
+    decent: command line brew
+    usage: fix_tool <command> <args>
+    
+    commands:
+      quantize        transform float model to fix (need calibration with dataset) and deploy to DPU
+      deploy          deploy finetuned model to DPU
+      finetune        train or finetune a model
+      test            score a model
+    example:
+      1. quantize:                      ./decent_q quantize -model float.prototxt -weights float.caffemodel -gpu 0
+      2. quantize with auto test:       ./decent_q quantize -model float.prototxt -weights float.caffemodel -gpu 0 -auto_test -test_iter 50
+      3. quantize with method 0:        ./decent_q quantize -model float.prototxt -weights float.caffemodel -gpu 0 -method 0
+      4. finetune quantized model:      ./decent_q finetune -model fix_results/float_train_test.prototxt -weights fix_results/float_train_test.caffemodel -gpu 0
+      5. deploy finetuned fixed model:  ./decent_q depoly -model fix_train_test.prototxt -weights fix_finetuned.caffemodel -gpu 0
