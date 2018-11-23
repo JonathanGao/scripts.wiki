@@ -117,10 +117,15 @@ Go to following link, and you need to register an account to proceed. Select cuD
 
 https://developer.nvidia.com/rdp/cudnn-archive
 
+Install cuDNN
+
+    sudo cp cudnn-9.0-linux-x64-v7.solitairetheme8 /usr/local
+    sudo tar zxvf cudnn-9.0-linux-x64-v7.solitairetheme8
 
 
+# 3. NCCL install (1.x)
 
-
-
-
+git clone https://github.com/NVIDIA/nccl.git
+cd nccl
+git checkout aa8f669
 
