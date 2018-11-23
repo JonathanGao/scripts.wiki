@@ -7,8 +7,8 @@ You could easily find detailed instructions and guideline to install Ubuntu, I d
  
 If you ran into issues related to the video card during Ubuntu installation, the server version is recommended. You could install the GUI desktop later after successfully installed the Ubuntu system. 
 
-### Ubuntu GUI desktop installation
-The following command could help you to install GUI desktop
+#### Ubuntu GUI desktop installation
+The following command could help you to install GUI desktop if you installed server not desktop version Ubuntu
 
     sudo apt-get update
     sudo apt-get install ubuntu-desktop
@@ -26,19 +26,41 @@ If you run into the following conditions, you have to install driver from the ru
    3. You have two video cards and the one you are connecting to display is not the Nvidia card (like Intel video card). Especially, when you are using Tesla series acceleration card without display output, you may run into GUI desktop login loop issue
 
 ### Install driver from run file
-1. Download the driver from Nvidia 
+
+#### Turn off Secure Boot option is the BIOS if you are booting from UEFI 
+
+#### Download the driver from Nvidia 
+
 https://www.nvidia.com/Download/index.aspx?lang=en-us
+
 Choose Linux 64 bit from Operation System category, and then you will download a NVIDIA-Linux-x86_64-xxx.xxx.run file. 
 
-2. Install Dependencies
+#### Install Dependencies
 
     sudo apt-get install build-essential gcc-multilib dkms
 
-3. Creat Blacklist for Nouveau Driver
+#### Creat Blacklist for Nouveau Driver
 Create a file at /etc/modprobe.d/blacklist-nouveau.conf with the following contents:
 
     blacklist nouveau
     options nouveau modeset=0
+
+#### Then, execute following command and reboot
+
+    sudo update-initramfs -u
+    sudo reboot
+
+#### After the system reboot, stop desktop manager. You could use Ctrl+Alt+F1 to switch to terminal mode
+
+    sudo service lightdm stop
+
+#### Finally you could execute the downloaded run file from Nvidia
+
+    chmod +x NVIDIA-Linux-x86_64-xxx.xxx.run
+    sudo ./NVIDIA-Linux-x86_64-xxx.xxx.run --dkms -s
+NOTE: Change xxx to the specific  number of your downloaded run file
+
+NOTE: Remember to add --no-opengl-files parameter in case you have a non-NVIDIA (AMD or Intel) graphic is used for display while NVIDIA graphics are used for computing acceleration.
 
 ### Verify success driver installation
 After successfully installed driver, you could verify through following command:
@@ -64,9 +86,29 @@ The output should looks like:
     |  No running processes found                                                 |
     +-----------------------------------------------------------------------------+
 
+# 2. CUDA install (9.0)
+Go to following link to select older version 9.0, then choose your corresponding OS type and runfile from installer type. 
 
+https://developer.nvidia.com/cuda-toolkit-archive
 
+    chmod +x cuda_9.0.176_384.81_linux.run
+    ./cuda_9.0.176_384.81_linux.run --extract=$HOME
+    cd $HOME
+    sudo ./cuda-linux.9.0.176-22781540.run
+    sudo bash -c "echo /usr/local/cuda/lib64/ > /etc/ld.so.conf.d/cuda.conf"
+    sudo ldconfig
 
+Add CUDA path into search path
+
+    sudo vi /etc/environment
+
+Append :/usr/local/cuda/bin to the PATH search list
+
+    source /etc/environment
+    which nvcc
+
+It should display as following, then the CUDA is successfully installed!
+    /usr/local/cuda/bin/nvcc
 
 
 
