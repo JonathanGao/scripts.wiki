@@ -1,4 +1,4 @@
-Need to be careful about the versions of tools. Please refer to DNNDK user guide for the specific versions for each tools. Here is a example of combining Ubuntu 16.04.05, CUDA 9.0, cuDNN 7.05 and NCCL 1.3.5
+You need to be careful about the versions of tools. Please refer to DNNDK user guide for the specific versions for each tools. Here is a example of combining Ubuntu 16.04.05, CUDA 9.0, cuDNN 7.05 and NCCL 1.3.5. Please follow the process to install drivers and tools one by one.
 
 # 1. Ubuntu installation (16.04.05)
 Go to the following link to download the older versions if the latest version is not preferred. 
