@@ -108,7 +108,15 @@ Append :/usr/local/cuda/bin to the PATH search list
     which nvcc
 
 It should display as following, then the CUDA is successfully installed!
+
     /usr/local/cuda/bin/nvcc
+
+# 3. cuDNN install (7.05)
+
+Go to following link, and you need to register an account to proceed. Select cuDNN v7.0.5 Library for Linux to download file cudnn-9.0-linux-x64-v7.solitairetheme8 
+
+https://developer.nvidia.com/rdp/cudnn-archive
+
 
 
 
