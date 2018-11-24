@@ -1,4 +1,4 @@
-You need to be careful about the versions of tools. Please refer to DNNDK user guide for the specific versions for each tools. Here is a example of combining Ubuntu 16.04.05, CUDA 9.0, cuDNN 7.05 and NCCL 1.3.5. Please follow the process to install drivers and tools one by one.
+Before getting started to install the linux and tools, you need to be careful about the versions of tools. Please refer to DNNDK user guide for the specific versions for each tools. Here is an example of the combination of Ubuntu 16.04.05, CUDA 9.0, cuDNN 7.05 and NCCL 1.3.5. Please follow the process to install drivers and tools step by step.
 
 # 1. Ubuntu installation (16.04.05)
 Go to the following link to download the older versions if the latest version is not preferred. 
@@ -7,10 +7,10 @@ https://launchpad.net/ubuntu/+cdmirrors?_ga=2.27638011.653245225.1542959555-6195
 
 You could easily find detailed instructions and guideline to install Ubuntu, I don't want to spend more time on this topic.
  
-If you ran into issues related to the video card during Ubuntu installation, the server version is recommended. You could install the GUI desktop later after successfully installed the Ubuntu system. 
+If you ran into issues related to the video card during Ubuntu installation, you could give it a try on the Ubuntu server version. You could install the GUI desktop later after successfully installed the Ubuntu operation system. 
 
 #### Ubuntu GUI desktop installation
-The following command could help you to install GUI desktop if you installed Ubuntu server instead of desktop version 
+The following command could help you to install GUI desktop if you installed Ubuntu server version instead of desktop version 
 
     sudo apt-get update
     sudo apt-get install ubuntu-desktop
@@ -21,7 +21,7 @@ If the Nvidia card is the only video card in your system, it's easy to install d
 
     sudo apt-get install nvidia-384 nvidia-modprobe
 
-If you run into the following conditions, you have to install driver from the run file which downloaded from Nvidia website
+If you run into the following conditions, you have to install driver from the run file which could be downloaded from Nvidia website
 
    1. You don't want to install the driver version which was compiled for Ubuntu distribution version
    2. The video card is not supported by the compiled driver
@@ -70,7 +70,7 @@ NOTE: Change xxx to the specific  number of your downloaded run file
 
 NOTE: Remember to add --no-opengl-files parameter in case you have a non-NVIDIA (AMD or Intel) graphic is used for display while NVIDIA graphics are used for computing acceleration.
 
-### Verify success driver installation
+### Verify successfull driver installation
 After successfully installed driver, you could verify through following command:
 
     nvidia-smi
@@ -95,7 +95,7 @@ The output should looks like:
     +-----------------------------------------------------------------------------+
 
 # 2. CUDA install (9.0)
-Go to following link to select older version 9.0, then choose your corresponding OS type and runfile from installer type. 
+Go to the following link to select older version 9.0, then choose your corresponding OS type and runfile from installer type. 
 
 https://developer.nvidia.com/cuda-toolkit-archive
 
@@ -115,13 +115,13 @@ Append :/usr/local/cuda/bin to the PATH search list
     source /etc/environment
     which nvcc
 
-It should display as following, then the CUDA is successfully installed!
+It should display as following, then it means that CUDA was successfully installed!
 
     /usr/local/cuda/bin/nvcc
 
 # 3. cuDNN install (7.05)
 
-Go to following link, and you need to register an account to proceed. Select cuDNN v7.0.5 Library for Linux to download file cudnn-9.0-linux-x64-v7.solitairetheme8 
+Go to following link, and you will need to register an account to proceed. Select cuDNN v7.0.5 Library for Linux to download file cudnn-9.0-linux-x64-v7.solitairetheme8 
 
 https://developer.nvidia.com/rdp/cudnn-archive
 
@@ -135,7 +135,7 @@ Install cuDNN
 
 # 3. NCCL install (1.3.5)
 
-Go to following link to download the NCCL from Xilinx forum
+Go to the following link to download the NCCL from Xilinx forum
 
 https://forums.xilinx.com/t5/Deephi-DNNDK/Questions-about-DNNDK-installation/td-p/901293
 
@@ -145,7 +145,7 @@ https://forums.xilinx.com/t5/Deephi-DNNDK/Questions-about-DNNDK-installation/td-
 
 # 4. Install dependency libraries
 
-sudo apt-get install -y libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev python-numpy python-scipy python-matplotlib python-sklearn python-skimage python-h5py python-protobuf python-leveldb python-networkx python-nose python-pandas python-gflags ipython protobuf-c-compiler protobuf-compiler   libboost-regex-dev libyaml-cpp-dev g++ git make build-essential autoconf libtool libopenblas-dev libgflags-dev libgoogle-glog-dev libopencv-dev libprotobuf-dev protobuf-compiler libleveldb-dev liblmdb-dev libhdf5-dev libsnappy-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev  python-numpy python-scipy python-matplotlib python-sklearn python-skimage python-h5py python-protobuf python-leveldb python-networkx python-nose python-pandas python-gflags ipython protobuf-c-compiler protobuf-compiler python-opencv python-numpy libyaml-dev libyaml-cpp-dev
+    sudo apt-get install -y libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev python-numpy python-scipy python-matplotlib python-sklearn python-skimage python-h5py python-protobuf python-leveldb python-networkx python-nose python-pandas python-gflags ipython protobuf-c-compiler protobuf-compiler   libboost-regex-dev libyaml-cpp-dev g++ git make build-essential autoconf libtool libopenblas-dev libgflags-dev libgoogle-glog-dev libopencv-dev libprotobuf-dev protobuf-compiler libleveldb-dev liblmdb-dev libhdf5-dev libsnappy-dev libboost-system-dev libboost-thread-dev libboost-filesystem-dev libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev  python-numpy python-scipy python-matplotlib python-sklearn python-skimage python-h5py python-protobuf python-leveldb python-networkx python-nose python-pandas python-gflags ipython protobuf-c-compiler protobuf-compiler python-opencv python-numpy libyaml-dev libyaml-cpp-dev
 
 # 5. Install DECENT and DNNC
 Download DNNDK from following link
@@ -160,7 +160,7 @@ http://www.deephi.com/technology/dnndk
     ./dnnc
     ./decent
 
-If you could see following update, that means you have been successfully installed!!!
+If you could finally see following output, that means you have completed all the install process successfully!!!
 
     decent: command line brew
     usage: fix_tool <command> <args>
