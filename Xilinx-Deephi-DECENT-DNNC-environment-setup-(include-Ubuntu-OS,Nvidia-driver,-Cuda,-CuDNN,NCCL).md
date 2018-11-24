@@ -10,7 +10,7 @@ You could easily find detailed instructions and guideline to install Ubuntu, I d
 If you ran into issues related to the video card during Ubuntu installation, the server version is recommended. You could install the GUI desktop later after successfully installed the Ubuntu system. 
 
 #### Ubuntu GUI desktop installation
-The following command could help you to install GUI desktop if you installed server not desktop version Ubuntu
+The following command could help you to install GUI desktop if you installed Ubuntu server instead of desktop version 
 
     sudo apt-get update
     sudo apt-get install ubuntu-desktop
@@ -44,7 +44,11 @@ Choose Linux 64 bit from Operation System category, and then you will download a
     sudo apt-get install build-essential gcc-multilib dkms
 
 #### Creat Blacklist for Nouveau Driver
-Create a file at /etc/modprobe.d/blacklist-nouveau.conf with the following contents:
+Create a file at /etc/modprobe.d/blacklist-nouveau.conf.
+
+    sudo vi /etc/modprobe.d/blacklist-nouveau.conf
+
+Add following:
 
     blacklist nouveau
     options nouveau modeset=0
@@ -124,8 +128,10 @@ https://developer.nvidia.com/rdp/cudnn-archive
 Install cuDNN
 
     sudo cp cudnn-9.0-linux-x64-v7.solitairetheme8 /usr/local
+    cd /usr/local
     sudo tar zxvf cudnn-9.0-linux-x64-v7.solitairetheme8
-
+    sudo rm cudnn-9.0-linux-x64-v7.solitairetheme8
+    sudo ldconfig 
 
 # 3. NCCL install (1.3.5)
 
